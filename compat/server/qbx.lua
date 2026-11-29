@@ -1,3 +1,5 @@
+-- DEPRECATED: opt-in Qbox facade (default off). The full Qbox surface lives in kora_bridge/qbx_core; this file
+-- only covers five exports and will be removed once that resource ships.
 local PI = CoreInternal.player
 
 local enabled = Config.compat.qbxFacade == true or GetConvar('kora:qbxFacade', 'false') == 'true'
