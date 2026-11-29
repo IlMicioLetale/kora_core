@@ -97,29 +97,31 @@ AddEventHandler('kora_core:server:playerDropped', function(src)
     dutyCooldowns[src] = nil
 end)
 
-RegisterNetEvent('QBCore:Server:CloseServer', function(reason)
-    local src = source
-    if not QBCore.Functions.HasPermission(src, 'admin') then
-        QBCore.Functions.Kick(src, 'You do not have permission to do that.')
-        return
-    end
-    reason = reason or 'No reason specified'
-    QBCore.Config.Server.Closed = true
-    QBCore.Config.Server.ClosedReason = reason
-    for k in pairs(QBCore.Players) do
-        if not QBCore.Functions.HasPermission(k, QBCore.Config.Server.WhitelistPermission) then
-            QBCore.Functions.Kick(k, reason)
+if Config.compat.adminNetEvents then
+    RegisterNetEvent('QBCore:Server:CloseServer', function(reason)
+        local src = source
+        if not QBCore.Functions.HasPermission(src, 'admin') then
+            QBCore.Functions.Kick(src, 'You do not have permission to do that.')
+            return
         end
-    end
-end)
-RegisterNetEvent('QBCore:Server:OpenServer', function()
-    local src = source
-    if not QBCore.Functions.HasPermission(src, 'admin') then
-        QBCore.Functions.Kick(src, 'You do not have permission to do that.')
-        return
-    end
-    QBCore.Config.Server.Closed = false
-end)
+        reason = reason or 'No reason specified'
+        QBCore.Config.Server.Closed = true
+        QBCore.Config.Server.ClosedReason = reason
+        for k in pairs(QBCore.Players) do
+            if not QBCore.Functions.HasPermission(k, QBCore.Config.Server.WhitelistPermission) then
+                QBCore.Functions.Kick(k, reason)
+            end
+        end
+    end)
+    RegisterNetEvent('QBCore:Server:OpenServer', function()
+        local src = source
+        if not QBCore.Functions.HasPermission(src, 'admin') then
+            QBCore.Functions.Kick(src, 'You do not have permission to do that.')
+            return
+        end
+        QBCore.Config.Server.Closed = false
+    end)
+end
 
 AddEventHandler('QBCore:Server:OnPlayerUpdated', function(src, key)
     if key ~= nil and key ~= 'all' then return end
@@ -137,9 +139,11 @@ AddEventHandler('QBCore:Server:OnPlayerUpdated', function(src, key)
     end
 end)
 
-RegisterNetEvent('QBCore:Command:TeleportToCoords', function(x, y, z)
-    TriggerClientEvent('QBCore:Command:TeleportToCoords', source, x, y, z)
-end)
+if Config.compat.adminNetEvents then
+    RegisterNetEvent('QBCore:Command:TeleportToCoords', function(x, y, z)
+        TriggerClientEvent('QBCore:Command:TeleportToCoords', source, x, y, z)
+    end)
+end
 RegisterNetEvent('QBCore:CallCommand', function(name, args)
     local src = source
     if type(name) ~= 'string' or name == '' then return end
@@ -153,6 +157,14 @@ RegisterNetEvent('QBCore:CallCommand', function(name, args)
     end
 
     if type(args) ~= 'table' or #args > 16 then args = {} end
+    -- Handlers receive plain, bounded strings: chat arguments are never tables or oversized values.
+    local clean = {}
+    for index = 1, #args do
+        local value = args[index]
+        if type(value) ~= 'string' and type(value) ~= 'number' then return end
+        clean[index] = tostring(value):sub(1, 256)
+    end
+    args = clean
     local declared = cmd.arguments or cmd.params
     if cmd.argsrequired and type(declared) == 'table' and #declared ~= 0 and args[#declared] == nil then
         TriggerClientEvent('QBCore:Notify', src, Kora.lang('Notify.arguments_required'), 'error')
