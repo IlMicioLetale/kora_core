@@ -25,6 +25,7 @@ Every key that switches or tunes a converted behavior, with the shipped default.
 | Config.compat.inventoryPlayerDataEventInterval | 250 | Milliseconds an inventory-only QBCore:Player:SetPlayerData notification is coalesced. 0 fires on every delta. |
 | Config.compat.warnOnUnknownRoot | true | Print a warning when Player.Functions.SetPlayerData targets a root key with no database column mapping (the value will not persist). |
 | Config.compat.clientMetadataKeys | &#123; hunger, thirst, stress = true &#125; | Allow-list for client writes through QBCore:Server:SetMetaData. Any other key is rejected. Do not add money, jail, isdead, inlaststand, licences, criminalrecord or callsign. |
+| Config.compat.adminNetEvents | false | Registers the client-triggerable QBCore:Server:CloseServer, QBCore:Server:OpenServer and the QBCore:Command:TeleportToCoords echo. |
 | Config.compat.toggleDutyEvent | true | Registers the client-triggerable QBCore:ToggleDuty. false means job resources must own duty changes. |
 | Config.compat.defaultCommands | true | Registers the 20 stock qb-core commands. A name already registered by another resource is kept. |
 | Config.compat.vehicleSpawnCallbacks | 'limited' | Server callbacks QBCore:Server:SpawnVehicle and QBCore:Server:CreateVehicle: 'off' (not registered), 'admin' (admin permission only), 'limited' (any loaded player, validated). Also backs the networked client QBCore.Functions.SpawnVehicle. |
@@ -103,7 +104,7 @@ Every key that switches or tunes a converted behavior, with the shipped default.
 
 | Legacy call | Becomes |
 | --- | --- |
-| `QBCore.Functions.Notify(source, text, 'success', 5000)` | `TriggerClientEvent('QBCore:Notify', source, text, type, length); the client handler forwards to Kora.notify.send` |
+| `QBCore.Functions.Notify(source, text, 'success', 5000)` | `TriggerClientEvent('QBCore:Notify', source, text, type, length); the client handler forwards to Kora.bridge.sendNotify` |
 | `QBCore.Functions.ExecuteSql(wait, query, cb)` | `Deprecated shim: prints a warning, ignores `wait`, runs Kora.sql.query(query, {}) in a thread and calls cb(rows). Use Kora.sql.query or exports.kora_sql:query` |
 | `QBCore.Functions.PaycheckInterval()` | `Config.jobs.paycheckInterval, default 300000 ms when unset` |
 | `QBCore.Functions.GetCoords(entity)` | `vector4(GetEntityCoords(entity), GetEntityHeading(entity))` |
@@ -472,7 +473,7 @@ Every key that switches or tunes a converted behavior, with the shipped default.
 | `TriggerClientEvent('qb-phone:client:RemoveBankMoney', source, amount)` | `Sent only when the bank account is reduced` |
 | `TriggerClientEvent('hud:client:UpdateNeeds', source, hunger, thirst)` | `Sent by the QBCore:UpdatePlayer handler` |
 | `TriggerClientEvent('hud:client:UpdateStress', source, value)` | `Sent after an accepted GainStress / RelieveStress` |
-| `TriggerClientEvent('QBCore:Notify', source, text, type, length)` | `Sent by Functions.Notify, Player.Functions.Notify, command replies and ToggleDuty; the client forwards to Kora.notify.send` |
+| `TriggerClientEvent('QBCore:Notify', source, text, type, length)` | `Sent by Functions.Notify, Player.Functions.Notify, command replies and ToggleDuty; the client forwards to Kora.bridge.sendNotify` |
 | `TriggerClientEvent('QBCore:Client:OnSharedUpdate', -1, 'Items', key, value)` | `Sent by AddItem, UpdateItem, RemoveItem, AddJob, ... (value nil on removal)` |
 | `TriggerClientEvent('QBCore:Client:OnSharedUpdateMultiple', -1, 'Items', records)` | `Sent by AddItems, AddJobs and AddGangs` |
 | `TriggerClientEvent('QBCore:Client:SharedUpdate', source, QBCore.Shared)` | `Opt-in: only when Config.compat.fireSharedUpdateAtLogin is true, at kora_core:server:playerLoaded. Default off` |
@@ -715,7 +716,7 @@ CreateCallback stores the handler in one table keyed by name and registers a Kor
 
 ### Validation of client-triggerable legacy events
 
-Every legacy event a client can fire is checked before it reaches Core. QBCore:Server:SetMetaData accepts only keys set true in Config.compat.clientMetadataKeys, rejects starterItems, and clamps hunger, thirst and stress to finite numbers 0..100. QBCore:ToggleDuty needs the toggleDutyEvent flag, a loaded player on a non-default job and a 2000 ms cooldown. QBCore:UpdatePlayer has a 10 s per-player cooldown and never ticks hunger or thirst. QBCore:DebugSomething has a 1 s cooldown. QBCore:Server:CloseServer and OpenServer require admin and kick the caller otherwise. QBCore:CallCommand needs the `command.<name>` ACE, caps args at 16 entries and honours argsrequired. hud:server:GainStress and RelieveStress are type-checked, floored to 1..100, rate-limited, skipped for whitelisted jobs and skipped while qb-hud runs. The default commands re-validate every argument and re-check the permission level because QBCore:CallCommand reaches the raw callback with only the ACE checked; every use of a non-user command is written to Core.logging under category admin. Cooldown tables are cleared when the player drops.
+Every legacy event a client can fire is checked before it reaches Core. QBCore:Server:SetMetaData accepts only keys set true in Config.compat.clientMetadataKeys, rejects starterItems, and clamps hunger, thirst and stress to finite numbers 0..100. QBCore:ToggleDuty needs the toggleDutyEvent flag, a loaded player on a non-default job and a 2000 ms cooldown. QBCore:UpdatePlayer has a 10 s per-player cooldown and never ticks hunger or thirst. QBCore:DebugSomething has a 1 s cooldown. QBCore:Server:CloseServer and OpenServer (only registered when `Config.compat.adminNetEvents` is on) require admin and kick the caller otherwise. QBCore:CallCommand needs the `command.<name>` ACE, caps args at 16 entries of strings or numbers (each at most 256 characters) and honours argsrequired. hud:server:GainStress and RelieveStress are type-checked, floored to 1..100, rate-limited, skipped for whitelisted jobs and skipped while qb-hud runs. The default commands re-validate every argument and re-check the permission level because QBCore:CallCommand reaches the raw callback with only the ACE checked; every use of a non-user command is written to Core.logging under category admin. Cooldown tables are cleared when the player drops.
 
 ### Legacy data shape
 
@@ -780,7 +781,7 @@ Config is a shared script; these are the keys the client realm reads, with the s
 
 | Legacy call | Becomes |
 | --- | --- |
-| `QBCore.Functions.Notify('text', 'success', 5000, icon)` | `Kora.notify.send({ type, message, duration = length or 5000, icon }). Types map: primary, inform, info, police, ambulance -> info; success, warning, error unchanged; anything else -> info. A table `&#123; text, caption &#125;` maps caption to the title; locale-reference tables are resolved through exports.kora_lib:locale_translate` |
+| `QBCore.Functions.Notify('text', 'success', 5000, icon)` | `Kora.bridge.sendNotify({ type, message, duration = length or 5000, icon }). Types map: primary, inform, info, police, ambulance -> info; success, warning, error unchanged; anything else -> info. A table `&#123; text, caption &#125;` maps caption to the title; locale-reference tables are resolved through exports.kora_lib:locale_translate` |
 | `QBCore.Functions.Progressbar('name', 'label', duration, useWhileDead, canCancel, disableControls, animation, prop, propTwo, onFinish, onCancel)` | `exports['progressbar']:Progress({ name, label, duration, useWhileDead, canCancel, controlDisables, animation, prop, propTwo }, cb, owner); onFinish or onCancel is called from the result. Requires a resource providing the progressbar export` |
 | `QBCore.Functions.DrawText(x, y, width, height, scale, r, g, b, a, text)` | `Ported stock screen-text draw (font 4). Not the same as exports['qb-core']:DrawText, which is the prompt family` |
 | `QBCore.Functions.DrawText3D(x, y, z, text)` | `Ported stock world-space text with a black backing rectangle` |
@@ -896,7 +897,7 @@ Config is a shared script; these are the keys the client realm reads, with the s
 
 | Legacy call | Becomes |
 | --- | --- |
-| `RegisterNetEvent('QBCore:Notify')` | `Calls QBCore.Functions.Notify(text, type, length, icon) so server-side notices reach Kora.notify.send` |
+| `RegisterNetEvent('QBCore:Notify')` | `Calls QBCore.Functions.Notify(text, type, length, icon) so server-side notices reach Kora.bridge.sendNotify` |
 | `RegisterNetEvent('QBCore:Client:OnPlayerLoaded')` | `Requests a replication resync if the mirror is still empty. The event itself is fired by the server` |
 | `RegisterNetEvent('QBCore:Client:OnPlayerUnload')` | `Empty handler (registered so the server trigger is network-safe); the replication module clears the mirror on the same event` |
 | `RegisterNetEvent('QBCore:Client:OnPlayerUpdated')` | `Never applies the payload. Key nil or 'all' calls Core.replication.reannounceFull(); 'job' and 'gang' re-fire QBCore:Client:OnJobUpdate / OnGangUpdate from the mirror (skipped when the replication module already fired them); other keys are ignored` |
@@ -1009,7 +1010,7 @@ Config is a shared script; these are the keys the client realm reads, with the s
 
 ### How it works
 
-compat/client/qb-core.lua mixes two strategies. Self-contained native helpers (vehicle properties, particles, ground and zone lookups) are ported near-verbatim from qb-core. The few that touch player or UI state forward to kora_lib or the replicated mirror: Notify to Kora.notify.send, entity lookups to Kora.world, HasItem to kora_inventory, GetPlayerData to QBCore.PlayerData. After the Functions table is built, each function is published as `exports['qb-core']:Name` with Kora.compat.provideExport, then GetCoreObject, GetShared, the GetShared* wrappers and the on-screen prompt exports. QBCore.PlayerData is the legacy-shaped mirror, updated in place by modules/replication/client.lua; the events that announce changes (QBCore:Player:SetPlayerData, OnJobUpdate, OnGangUpdate, OnPlayerUpdated) fire locally from there.
+compat/client/qb-core.lua mixes two strategies. Self-contained native helpers (vehicle properties, particles, ground and zone lookups) are ported near-verbatim from qb-core. The few that touch player or UI state forward to kora_lib or the replicated mirror: Notify to Kora.bridge.sendNotify, entity lookups to Kora.world, HasItem to kora_inventory, GetPlayerData to QBCore.PlayerData. After the Functions table is built, each function is published as `exports['qb-core']:Name` with Kora.compat.provideExport, then GetCoreObject, GetShared, the GetShared* wrappers and the on-screen prompt exports. QBCore.PlayerData is the legacy-shaped mirror, updated in place by modules/replication/client.lua; the events that announce changes (QBCore:Player:SetPlayerData, OnJobUpdate, OnGangUpdate, OnPlayerUpdated) fire locally from there.
 
 ### Terms used on this page
 

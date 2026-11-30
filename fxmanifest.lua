@@ -4,7 +4,7 @@ lua54 'yes'
 
 name 'kora_core'
 author 'Jamie'
-version '0.2.2'
+version '1.0.0'
 description 'Player/framework core built on kora_lib, persisted through kora_sql'
 
 dependency 'kora_lib'
@@ -151,3 +151,5 @@ client_scripts {
 
 -- kora_qa: Gherkin test scenarios (converted legacy tests), see [kora]/kora_qa/README.md
 qa_feature 'tests/*.feature'
+
+server_script 'kora_versioncheck.lua'

@@ -69,19 +69,30 @@ function Core.multichar.deleteCharacter(src, citizenid)
     return Core.persistence._deleteCharacterRow(citizenid)
 end
 
+local function withinRequestRate(src)
+    local limit = Config.identity.requestRateLimit
+    if type(limit) ~= 'table' or (tonumber(limit.max) or 0) < 1 then return true end
+    local allowed = Kora.guard.rate(src, 'multichar', math.floor(limit.max), math.floor(tonumber(limit.window) or 10000))
+    if not allowed then Kora.guard.violation(src, 'multichar.rate') end
+    return allowed
+end
+
 RegisterNetEvent('kora_core:server:requestCharacters', function()
     local src = source
+    if not withinRequestRate(src) then return end
     TriggerClientEvent('kora_core:client:receiveCharacters', src, Core.multichar.getCharacters(src))
 end)
 
 RegisterNetEvent('kora_core:server:selectCharacter', function(citizenid)
     local src = source
+    if not withinRequestRate(src) then return end
     local ok, err = Core.multichar.selectCharacter(src, citizenid)
     TriggerClientEvent('kora_core:client:characterSelected', src, ok, err)
 end)
 
 RegisterNetEvent('kora_core:server:createCharacter', function(charinfo, cid)
     local src = source
+    if not withinRequestRate(src) then return end
     local citizenid, err = Core.player.createCharacter(src, charinfo, cid)
     if citizenid then
         TriggerClientEvent('kora_core:client:characterSelected', src, true)
@@ -92,6 +103,7 @@ end)
 
 RegisterNetEvent('kora_core:server:deleteCharacter', function(citizenid)
     local src = source
+    if not withinRequestRate(src) then return end
     Core.multichar.deleteCharacter(src, citizenid)
     TriggerClientEvent('kora_core:client:receiveCharacters', src, Core.multichar.getCharacters(src))
 end)

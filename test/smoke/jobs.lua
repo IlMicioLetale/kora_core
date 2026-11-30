@@ -223,4 +223,27 @@ h.test('setGang sets a gang without touching the job indexes', function()
     h.assertEqual(#Core.jobs.getPlayersByJob('police'), jobBefore, 'gangs are not indexed with jobs')
 end)
 
+h.test('native jobUpdate and dutyChange events fire alongside the QBCore ones', function()
+    local native, legacy = {}, {}
+    AddEventHandler('kora_core:server:jobUpdate', function(src, job) native[#native + 1] = { 'job', src, job } end)
+    AddEventHandler('kora_core:server:dutyChange', function(src, onDuty) native[#native + 1] = { 'duty', src, onDuty } end)
+    AddEventHandler('QBCore:Server:OnJobUpdate', function(src) legacy[#legacy + 1] = src end)
+
+    Core.jobs.setJob(1, 'police', 2)
+    h.assertEqual(#native, 1)
+    h.assertEqual(native[1][1], 'job')
+    h.assertEqual(native[1][2], 1)
+    h.assertEqual(native[1][3].name, 'police')
+    h.assertEqual(native[1][3].grade.level, 2, 'the native payload keeps Kora 1-based grades')
+    h.assertEqual(#legacy, 1, 'the QBCore event is still emitted')
+
+    Core.jobs.setJobDuty(1, false)
+    h.assertEqual(native[2][1], 'duty')
+    h.assertEqual(native[2][3], false)
+    h.assertEqual(#legacy, 2, 'the QBCore job update is still emitted on a duty change')
+
+    h.assertFalse(select(1, Core.jobs.setJob(1, 'definitely_not_a_job', 1)))
+    h.assertEqual(#native, 2, 'a refused change raises nothing')
+end)
+
 h.report('jobs')
