@@ -513,7 +513,7 @@ end)
 
 #### `RegisterNetEvent / TriggerServerEvent('kora_core:server:requestCharacters')`
 
-Net event, client to server. Any connected client may send it, logged in or not. Not rate limited. The server lists characters for the sender's primary identifier (and records the Discord id if `Config.identity.saveDiscord`), then replies with `kora_core:client:receiveCharacters`. Registered in modules/multichar/server.lua. The bundled client flow sends it 500 ms after start unless a UI called `exports.kora_core:claimUI()`.
+Net event, client to server. Any connected client may send it, logged in or not. Rate limited per player by `Config.identity.requestRateLimit`. The server lists characters for the sender's primary identifier (and records the Discord id if `Config.identity.saveDiscord`), then replies with `kora_core:client:receiveCharacters`. Registered in modules/multichar/server.lua. The bundled client flow sends it 500 ms after start unless a UI called `exports.kora_core:claimUI()`.
 
 **Parameters**
 
@@ -1989,6 +1989,8 @@ unless noted.
 | `kora_core:server:playerDropped` | `src, citizenid, reason` | After a dropped player was saved and evicted. |
 | `kora_core:server:playerLoggedOut` | `src, citizenid` | After a logout or character switch was saved and the player evicted. Not raised on a disconnect. |
 | `kora_core:server:playerUnloaded` | `src, citizenid, cause` | Combined hook raised after `playerLoggedOut` (`cause = 'logout'`) or `playerDropped` (`cause = 'disconnect'`). One subscription clears a per-source cache in both cases. |
+| `kora_core:server:jobUpdate` | `src, job` | A job was set (`Core.jobs.setJob`). `job` is the native PlayerData job (1-based grade). Raised before the `QBCore:Server:OnJobUpdate` twin. |
+| `kora_core:server:dutyChange` | `src, onDuty` | Duty was toggled (`Core.jobs.setJobDuty`). Raised before the `QBCore:Server:SetDuty` twin. |
 | `kora_core:server:inventoryChanged` | `src, path, value` | Any write under `PlayerData.items`. |
 | `kora_core:server:taxCollected` | `account, amount, reason` | A tax deposit succeeded. |
 | `kora_core:server:devModeChanged` | `src, enabled` | Development mode changed. |

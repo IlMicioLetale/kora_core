@@ -10,6 +10,8 @@ Config.identity = {
     citizenIdPrefix = '',
     maxCharacters = 5,
     saveDiscord = true,
+    -- Character menu requests (list, select, create, delete) per player. max = 0 turns the limit off.
+    requestRateLimit = { max = 8, window = 10000 },
 }
 
 Config.persistence = {
@@ -110,6 +112,9 @@ Config.compat = {
         stress = true,
     },
     toggleDutyEvent = true,
+    -- Legacy client events that rarely have a use outside stock scripts: the TeleportToCoords echo and the
+    -- server open/close events. Off by default; turn on only if an old script still triggers them.
+    adminNetEvents = false,
     callbackTimeoutMs = 5000,
     qbxFacade = false,
     defaultCommands = true,
