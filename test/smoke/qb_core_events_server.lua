@@ -225,6 +225,24 @@ h.test('QBCore:CallCommand without argsrequired runs even with zero args', funct
     h.assertTrue(ran, 'a command with no argsrequired must run regardless of arg count')
 end)
 
+h.test('QBCore:CallCommand hands the callback bounded strings and refuses non-scalar arguments', function()
+    local ranWith
+    QBCore.Commands.Add('coerce', 'help', nil, false, function(_, args) ranWith = args end, 'user')
+    handle.setAce(1, 'command.coerce', true)
+
+    handle.fireEvent('QBCore:CallCommand', 1, 'coerce', { 12, ('x'):rep(500) })
+    h.assertEqual(ranWith[1], '12', 'numbers arrive as strings')
+    h.assertEqual(#ranWith[2], 256, 'long values are capped')
+
+    ranWith = nil
+    handle.fireEvent('QBCore:CallCommand', 1, 'coerce', { {} })
+    h.assertEqual(ranWith, nil, 'a table argument drops the call')
+end)
+
+h.test('the legacy open/close and teleport echo events are not registered by default', function()
+    h.assertEqual(Config.compat.adminNetEvents, false, 'default must be false')
+end)
+
 h.test('fireSharedUpdateAtLogin defaults to false: kora_core:server:playerLoaded does not fire QBCore:Client:SharedUpdate', function()
     h.assertEqual(Config.compat.fireSharedUpdateAtLogin, false, 'default must be false')
     local before = #handle.clientEvents

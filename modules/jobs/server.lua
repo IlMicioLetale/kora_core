@@ -146,6 +146,7 @@ function Core.jobs.setJob(src, name, grade)
     indexRemove(src, previousJob)
     indexAdd(src, name, job.onduty, job.type)
 
+    TriggerEvent('kora_core:server:jobUpdate', src, job)
     local legacyJob = Core.compat.toLegacyJobOrGang and Core.compat.toLegacyJobOrGang(job, 'jobs') or job
     TriggerEvent('QBCore:Server:OnJobUpdate', src, legacyJob)
     TriggerEvent('QBCore:Server:OnPlayerUpdated', src, 'job', legacyJob)
@@ -188,6 +189,7 @@ function Core.jobs.setJobDuty(src, onDuty)
     local changed, err = Core.player.setPath(src, { 'job', 'onduty' }, onDuty)
     if not changed then return false, err end
     indexSetDuty(src, p.PlayerData.job and p.PlayerData.job.name, onDuty)
+    TriggerEvent('kora_core:server:dutyChange', src, onDuty)
     TriggerEvent('QBCore:Server:SetDuty', src, onDuty)
     TriggerClientEvent('QBCore:Client:SetDuty', src, onDuty)
     local legacyJob = Core.compat.toLegacyJobOrGang and Core.compat.toLegacyJobOrGang(p.PlayerData.job, 'jobs') or p.PlayerData.job

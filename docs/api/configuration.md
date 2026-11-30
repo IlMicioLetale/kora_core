@@ -78,6 +78,7 @@ Read by modules/identity, modules/users and modules/permissions (server), and by
 | `Config.identity.citizenIdPrefix` | string | Default `''` (none). Prefix added to every generated citizenid, for example `QB`. Read once when the identity module loads. |
 | `Config.identity.maxCharacters` | integer | Default `5`. Character slots per identity. A row in the `users` table can override it per license. |
 | `Config.identity.saveDiscord` | boolean | Default `true`. Store the player's Discord id on their `users` row. Needs Discord running when the player connects. |
+| `Config.identity.requestRateLimit` | table | Default `{ max = 8, window = 10000 }`. Character menu requests (list, select, create, delete) per player per window. `max = 0` turns the limit off. |
 
 #### Config.persistence
 
@@ -215,6 +216,7 @@ Legacy qb-core behaviour. Keys marked "compat only" are read only by files under
 | `Config.compat.coreObjectExport` | boolean | Default `true`. Compat only. Register `exports['qb-core']:GetCoreObject()`. |
 | `Config.compat.warnOnUnknownRoot` | boolean | Default `true`. Compat only. Warn when `SetPlayerData` targets an unmapped root key. |
 | `Config.compat.clientMetadataKeys` | table | Default `{ hunger = true, thirst = true, stress = true }`. Compat only. Allow-list of metadata keys a client may write through the legacy `QBCore:Server:SetMetaData` event (numeric, clamped 0 to 100 on the server). Never add money, jail, isdead, inlaststand, licences, criminalrecord or callsign. |
+| `Config.compat.adminNetEvents` | boolean | Default `false`. Compat only. Registers the client-triggerable `QBCore:Server:CloseServer`, `QBCore:Server:OpenServer` and the `QBCore:Command:TeleportToCoords` echo. Turn on only if an old script still triggers them. |
 | `Config.compat.toggleDutyEvent` | boolean | Default `true`. Compat only. Register the stock client-inbound `QBCore:ToggleDuty` (flips the caller's own duty, needs a non-default job, 2 s per-player cooldown). |
 | `Config.compat.callbackTimeoutMs` | integer (ms) | Default `5000`. Compat only. How long a legacy callback waits for its responder before resolving empty. |
 | `Config.compat.qbxFacade` | boolean | Default `false`. Compat only. Publish the qbx_core and qbx_vehicles export and event surface for stock ox_inventory. Also enabled by convar `kora:qbxFacade` set to `true`. Stays off if a real qbx_core exists. |
