@@ -68,7 +68,7 @@ local function weapon(name, label, ammotype, weight, weapontype, options)
 end
 
 KoraCoreSeed.weapons = {
-    weapon('weapon_unarmed', 'Fists', nil, 0, 'Melee', { gridWidth = 1, gridHeight = 1,
+    weapon('weapon_unarmed', 'Fists', nil, 0, 'Melee', { gridWidth = 1, gridHeight = 1, image = 'weapon_knuckle.webp',
         description = 'Fisticuffs' }),
     weapon('weapon_dagger', 'Antique Cavalry Dagger', nil, 400, 'Melee', { gridWidth = 1, gridHeight = 1,
         description = 'A short knife with a pointed and edged blade, used as a weapon' }),
@@ -293,7 +293,7 @@ KoraCoreSeed.weapons = {
     { name = 'weapon_briefcase_02', label = 'Suitcase', weight = 1000, type = 'weapon', gridWidth = 1, gridHeight = 1, ammotype = nil, image = 'weapon_briefcase_02.webp', unique = true, useable = false, description = 'Wonderfull for nice vacation to Liberty City' },
     { name = 'weapon_garbagebag', label = 'Garbage Bag', weight = 1000, type = 'weapon', gridWidth = 1, gridHeight = 1, ammotype = nil, image = 'weapon_garbagebag.webp', unique = true, useable = false, description = 'A garbage bag' },
     { name = 'weapon_handcuffs', label = 'Handcuffs', weight = 1000, type = 'weapon', gridWidth = 1, gridHeight = 1, ammotype = nil, image = 'weapon_handcuffs.webp', unique = true, useable = false, description = 'A pair of lockable linked metal rings for securing a prisoner\'s wrists' },
-    { name = 'weapon_remotesniper', label = 'Remote Sniper', weight = 1000, type = 'weapon', gridWidth = 4, gridHeight = 2, ammotype = 'AMMO_SNIPER_REMOTE', image = 'weapon_remotesniper.webp', unique = true, useable = false, description = 'A portable high-precision, long-range rifle' },
+    { name = 'weapon_remotesniper', label = 'Remote Sniper', weight = 1000, type = 'weapon', gridWidth = 4, gridHeight = 2, ammotype = 'AMMO_SNIPER_REMOTE', image = 'weapon_sniperrifle.webp', unique = true, useable = false, description = 'A portable high-precision, long-range rifle' },
 }
 
 do
