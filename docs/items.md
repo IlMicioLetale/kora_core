@@ -60,12 +60,27 @@ set it.
 kora_inventory resolves artwork from each definition's `image` filename,
 local `kora_inventory/images` files, and its configured CDN fallback.
 
-Starter items (`QBCore.Shared.StarterItems`): `phone`, `id_card`,
-`driver_license`, one each. kora_core only records them in
-`metadata.starterItems` of new characters; granting is left to the inventory
-provider. Using `id_card` or `driver_license` shows the card to nearby players
-through the stock useables in `modules/inventory/identity_cards.lua`
-(qb-inventory parity).
+## Starter items
+
+New characters are eligible for one each of `phone`, `id_card`, and
+`driver_license` by default. Set the list in `Config.starterItems` in
+`config.lua`. kora_core records eligibility in `metadata.starterItems` at
+character creation. A resource such as kora_cityhall grants the items. Using
+`id_card` or `driver_license` shows the card to nearby players through the stock
+useables in `modules/inventory/identity_cards.lua` (qb-inventory parity).
+
+If you run `kora_phone` and its handset and SIM items are registered in your
+inventory, replace `Config.starterItems` with the following to give new
+characters a standard handset and SIM:
+
+```lua
+Config.starterItems = {
+    phone_standard = { amount = 1, item = 'phone_standard' },
+    id_card = { amount = 1, item = 'id_card' },
+    driver_license = { amount = 1, item = 'driver_license' },
+    phone_sim = { amount = 1, item = 'phone_sim' },
+}
+```
 
 ## Weapons
 
