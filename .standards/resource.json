@@ -37,6 +37,7 @@
       "modules/garage/server.lua",
       "modules/identity/server.lua",
       "modules/inventory/gateway.lua",
+      "modules/inventory/identity_cards.lua",
       "modules/inventory/server.lua",
       "modules/jail/server.lua",
       "modules/jobs/server.lua",
@@ -53,6 +54,7 @@
       "modules/persistence/server.lua",
       "modules/player/server.lua",
       "modules/registry/server.lua",
+      "shared/upstream/import.lua",
       "modules/replication/server.lua",
       "modules/transaction/server.lua",
       "modules/users/server.lua"
@@ -74,10 +76,6 @@
       "shared/locale.lua",
       "shared/locale_text.lua",
       "shared/locations.lua",
-      "shared/upstream/gangs.lua",
-      "shared/upstream/items.lua",
-      "shared/upstream/jobs.lua",
-      "shared/upstream/merge.lua",
       "shared/vehicles.lua",
       "shared/weapons.lua",
       "types.lua"
