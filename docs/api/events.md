@@ -513,7 +513,7 @@ end)
 
 #### `RegisterNetEvent / TriggerServerEvent('kora_core:server:requestCharacters')`
 
-Net event, client to server. Any connected client may send it, logged in or not. Not rate limited. The server lists characters for the sender's primary identifier (and records the Discord id if `Config.identity.saveDiscord`), then replies with `kora_core:client:receiveCharacters`. Registered in modules/multichar/server.lua. The bundled client flow sends it 500 ms after start unless a UI called `exports.kora_core:claimUI()`.
+Net event, client to server. Any connected client may send it, logged in or not. Rate limited per player by `Config.identity.requestRateLimit`. The server lists characters for the sender's primary identifier (and records the Discord id if `Config.identity.saveDiscord`), then replies with `kora_core:client:receiveCharacters`. Registered in modules/multichar/server.lua. The bundled client flow sends it 500 ms after start unless a UI called `exports.kora_core:claimUI()`.
 
 **Parameters**
 
