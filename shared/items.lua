@@ -83,7 +83,7 @@ KoraCoreSeed.items = {
     ammo('pistol_ammo',           'Pistol Magazine',      'AMMO_PISTOL',                180,  12,  '9mm_ammo_box.webp'),
     ammo('smg_ammo',              'SMG Magazine',         'AMMO_SMG',                   300,  30,  '38_special_ammo_box.webp'),
     ammo('shotgun_ammo',          'Shotgun Shell Box',    'AMMO_SHOTGUN',               360,  12,  '44_magnum_ammo_box.webp'),
-    ammo('rifle_ammo',            'Rifle Magazine',       'AMMO_RIFLE',                 360,  30,  '556_nato_ammo_box.webp'),
+    ammo('rifle_ammo',            'Rifle Magazine',       'AMMO_RIFLE',                 360,  30,  '556_ammo_box.webp'),
     ammo('mg_ammo',               'MG Belt',              'AMMO_MG',                    900,  100, '762_ammo_box.webp'),
     ammo('snp_ammo',              'Sniper Cartridge Box', 'AMMO_SNIPER',                420,  10, '50ae_ammo_box.webp'),
     ammo('taser_cartridge',       'Taser Cartridge',      'AMMO_STUNGUN',               80,   1,   'taser_cartridge.webp'),

@@ -1,7 +1,7 @@
 QBCoreUpstream = QBCoreUpstream or {}
 
 QBCoreUpstream.items = {
-    weapon_unarmed               = { name = 'weapon_unarmed', label = 'Fists', weight = 1000, type = 'weapon', ammotype = nil, image = 'placeholder.webp', unique = true, useable = false, description = 'Fisticuffs' },
+    weapon_unarmed               = { name = 'weapon_unarmed', label = 'Fists', weight = 1000, type = 'weapon', ammotype = nil, image = 'weapon_knuckle.webp', unique = true, useable = false, description = 'Fisticuffs' },
     weapon_dagger                = { name = 'weapon_dagger', label = 'Dagger', weight = 1000, type = 'weapon', ammotype = nil, image = 'weapon_knife.webp', unique = true, useable = false, description = 'A short knife with a pointed and edged blade, used as a weapon' },
     weapon_bat                   = { name = 'weapon_bat', label = 'Bat', weight = 1000, type = 'weapon', ammotype = nil, image = 'weapon_bat.webp', unique = true, useable = false, description = 'Used for hitting a ball in sports (or other things)' },
     weapon_bottle                = { name = 'weapon_bottle', label = 'Broken Bottle', weight = 1000, type = 'weapon', ammotype = nil, image = 'weapon_bottle.webp', unique = true, useable = false, description = 'A broken bottle' },
@@ -87,7 +87,7 @@ QBCoreUpstream.items = {
     weapon_sniperrifle           = { name = 'weapon_sniperrifle', label = 'Sniper Rifle', weight = 1000, type = 'weapon', ammotype = 'AMMO_SNIPER', image = 'weapon_sniperrifle.webp', unique = true, useable = false, description = 'A high-precision, long-range rifle' },
     weapon_heavysniper           = { name = 'weapon_heavysniper', label = 'Heavy Sniper', weight = 1000, type = 'weapon', ammotype = 'AMMO_SNIPER', image = 'weapon_heavysniper.webp', unique = true, useable = false, description = 'An upgraded high-precision, long-range rifle' },
     weapon_marksmanrifle         = { name = 'weapon_marksmanrifle', label = 'Marksman Rifle', weight = 1000, type = 'weapon', ammotype = 'AMMO_SNIPER', image = 'weapon_marksmanrifle.webp', unique = true, useable = false, description = 'A very accurate single-fire rifle' },
-    weapon_remotesniper          = { name = 'weapon_remotesniper', label = 'Remote Sniper', weight = 1000, type = 'weapon', ammotype = 'AMMO_SNIPER_REMOTE', image = 'weapon_remotesniper.webp', unique = true, useable = false, description = 'A portable high-precision, long-range rifle' },
+    weapon_remotesniper          = { name = 'weapon_remotesniper', label = 'Remote Sniper', weight = 1000, type = 'weapon', ammotype = 'AMMO_SNIPER_REMOTE', image = 'weapon_sniperrifle.webp', unique = true, useable = false, description = 'A portable high-precision, long-range rifle' },
     weapon_heavysniper_mk2       = { name = 'weapon_heavysniper_mk2', label = 'Heavy Sniper Mk II', weight = 1000, type = 'weapon', ammotype = 'AMMO_SNIPER', image = 'weapon_heavysniper_mk2.webp', unique = true, useable = true, description = 'Weapon Heavysniper MK2' },
     weapon_marksmanrifle_mk2     = { name = 'weapon_marksmanrifle_mk2', label = 'Marksman Rifle Mk II', weight = 1000, type = 'weapon', ammotype = 'AMMO_SNIPER', image = 'weapon_marksmanrifle_mk2.webp', unique = true, useable = true, description = 'Weapon Marksmanrifle MK2' },
 
