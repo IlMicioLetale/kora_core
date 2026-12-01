@@ -160,7 +160,6 @@
       ".workspace/test/smoke/vehicle_spawn.lua",
       ".workspace/test/smoke/vehicle_spawn_admin.lua",
       ".workspace/test/smoke/weapons.lua",
-      ".workspace/qa/qa.lua",
       ".workspace/tools/ox_items/generate.lua"
     ]
   },
