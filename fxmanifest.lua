@@ -20,7 +20,8 @@ dependency 'kora_sql'
 -- legacy consumer's `'@qb-core/shared/locale.lua'` FILE include resolve:
 -- FiveM resolves an '@name/path' include against a real resource literally
 -- named `name`, via a loader that never consults provide/exports. That is what
--- [compat]/qb-core exists for -- see its fxmanifest.lua and [compat]/README.md.
+-- kora_lib's boot patcher rewrites such includes to its hosted copy in
+-- @kora_lib/compat/qb-core/ (see kora_lib docs/legacy-compat.md).
 provide 'qb-core'
 
 -- shared_script (not shared_scripts) so it resolves BEFORE the table below.

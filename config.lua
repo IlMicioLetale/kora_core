@@ -155,7 +155,6 @@ Config.dependencySupervisor = {
     map = {
         kora_inventory = { 'qb-banking' },
         kora_target = { 'qb-banking' },
-        PolyZone = { },
         kora_core = { 'qb-banking' },
     },
     cooldownMs = 15000,

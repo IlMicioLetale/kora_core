@@ -23,7 +23,7 @@ Defined in config.lua. Review the ensure order and the blast radius before enabl
 | Option | Type | Description |
 | --- | --- | --- |
 | `enabled?` | boolean | Master switch. Default `false`. |
-| `map?` | table&lt;string, string[]> | Provider resource name to the ordered list of dependents restarted after it starts. Empty lists are valid. Default: `kora_inventory = { 'qb-banking' }`, `kora_target = { 'qb-banking' }`, `PolyZone = {}`, `kora_core = { 'qb-banking' }`. |
+| `map?` | table&lt;string, string[]> | Provider resource name to the ordered list of dependents restarted after it starts. Empty lists are valid. Default: `kora_inventory = { 'qb-banking' }`, `kora_target = { 'qb-banking' }`, `kora_core = { 'qb-banking' }`. |
 | `cooldownMs?` | number (ms) | A dependent is not restarted again within this many ms of its own last supervisor restart. Default 15000 (also used if the key is missing). |
 
 ### Related guides
@@ -136,9 +136,9 @@ not in PlayerData, so it survives character changes.
 
 `shared/locale.lua` is a copy of qb-core's `Locale` class (with `extend`, `clear`,
 `replace`, `locale`, `has`, `delete`, the flat `phrases` field, `fallbackLang`
-and `warnOnMissing` defaulting to true). It is listed in the manifest `files` so a
-`[compat]/qb-core` resource can serve `@qb-core/shared/locale.lua` to legacy
-resources.
+and `warnOnMissing` defaulting to true). It is listed in the manifest `files` so kora_lib can run it for
+legacy resources: kora_lib's patcher rewrites `@qb-core/shared/locale.lua` to
+`@kora_lib/compat/qb-core/shared/locale.lua`, which loads this file.
 
 ### Pause-menu title (client)
 
@@ -157,5 +157,5 @@ changes.
 When `Config.dependencySupervisor.enabled` is on, the start of a resource listed as
 a key in `map` triggers `restart` of each listed dependent that is already started,
 at most once per `cooldownMs` per dependent. It is meant for legacy resources (for
-example `qb-banking`) that cannot re-register after kora_core, kora_inventory,
-kora_target or PolyZone restart. See [Configuration](./configuration.md#configdependencysupervisor).
+example `qb-banking`) that cannot re-register after kora_core, kora_inventory
+or kora_target restart. See [Configuration](./configuration.md#configdependencysupervisor).
