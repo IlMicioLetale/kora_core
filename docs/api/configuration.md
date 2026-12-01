@@ -265,7 +265,7 @@ Read by modules/dependencySupervisor/server.lua on every `onResourceStart`. Off 
 | Option | Type | Description |
 | --- | --- | --- |
 | `Config.dependencySupervisor.enabled` | boolean | Default `false`. When true, starting a provider restarts its dependents with `restart <name>`. Review ensure order and restart impact first. |
-| `Config.dependencySupervisor.map` | table | Default `{ kora_inventory = { 'qb-banking' }, kora_target = { 'qb-banking' }, PolyZone = {}, kora_core = { 'qb-banking' } }`. Provider resource to list of resources restarted after it starts. Only started dependents are restarted. |
+| `Config.dependencySupervisor.map` | table | Default `{ kora_inventory = { 'qb-banking' }, kora_target = { 'qb-banking' }, kora_core = { 'qb-banking' } }`. Provider resource to list of resources restarted after it starts. Only started dependents are restarted. |
 | `Config.dependencySupervisor.cooldownMs` | integer (ms) | Default `15000`. A dependent is not restarted again within this time of its own last restart. |
 
 #### Kora.config adoption block
@@ -536,7 +536,7 @@ Both values are read when the driver enters a vehicle, so a change applies from 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
 | `enabled` | boolean | `false` | Restart dependent resources when a provider resource (re)starts. |
-| `map` | map of string arrays | `{ kora_inventory = { 'qb-banking' }, kora_target = { 'qb-banking' }, PolyZone = {}, kora_core = { 'qb-banking' } }` | Provider resource name to the dependents to `restart`. |
+| `map` | map of string arrays | `{ kora_inventory = { 'qb-banking' }, kora_target = { 'qb-banking' }, kora_core = { 'qb-banking' } }` | Provider resource name to the dependents to `restart`. |
 | `cooldownMs` | integer | `15000` | Minimum time between two restarts of the same dependent. |
 
 Only dependents that are already `started` are restarted, and a resource is never

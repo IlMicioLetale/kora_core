@@ -4,7 +4,7 @@
 Restarts a resource when a dependency of that resource restarts mid-session.
 Built for legacy, unmodifiable resources (e.g. `qb-banking`) that cannot
 re-register themselves when `kora_core`,
-`kora_inventory`, `kora_target`, or `PolyZone` come back from a restart. Disabled
+`kora_inventory`, or `kora_target` come back from a restart. Disabled
 by default. Server only. No exported functions -- it's a single reactive
 `onResourceStart` handler.
 
@@ -19,7 +19,6 @@ Config.dependencySupervisor = {
         -- providerResourceName = { dependentResourceName, ... }
         kora_inventory = { 'qb-banking' },
         kora_target = { 'qb-banking' },
-        PolyZone = { },
         kora_core = { 'qb-banking' },
     },
     cooldownMs = 15000,    -- min ms between two restarts of the SAME resource

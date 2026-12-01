@@ -708,7 +708,7 @@ fxmanifest.lua declares `provide 'qb-core'`. The manifest comment states what pr
 
 ### The missing @qb-core include
 
-Provide does not make a file include like `'@qb-core/shared/locale.lua'` resolve: FiveM resolves an `@name/path` include against a real resource whose folder is named `name`. kora_core lists `shared/locale.lua` in `files` and the manifest comment points at a `[compat]/qb-core` stub resource for exactly this, but no `[compat]` folder or qb-core resource exists in this server's resources tree. A legacy script that includes `'@qb-core/shared/locale.lua'` will fail to load until such a folder is created.
+Provide does not make a file include like `'@qb-core/shared/locale.lua'` resolve: FiveM resolves an `@name/path` include against a real resource whose folder is named `name`. kora_lib's boot patcher rewrites `@qb-core/shared/*.lua` and `@qb-core/config.lua` includes in other resources' manifests to its hosted copies under `@kora_lib/compat/qb-core/`, so no `qb-core` resource is needed and none should be started. The patcher needs `add_filesystem_permission kora_lib write <resource>` in server.cfg for each patched resource. See kora_lib's `docs/legacy-compat.md`.
 
 ### Callback wire
 
@@ -1046,8 +1046,8 @@ QBCore:Client:SharedUpdate is an empty handler. QBCore:Client:OnSharedUpdate and
 kora_core declares `provide 'qb-core'`, which satisfies other resources'
 `dependency 'qb-core'`. The `qb-core` exports themselves are published with
 kora_lib's export bridge (`Kora.compat.provideExport`). `provide` does not make
-`@qb-core/...` file includes resolve; a separate `[compat]/qb-core` resource does
-that (kora_core ships `shared/locale.lua` in its `files` for it). kora_core does
+`@qb-core/...` file includes resolve; kora_lib's boot patcher rewrites those
+includes to its hosted copies (`@kora_lib/compat/qb-core/`). kora_core does
 not provide `qb-multicharacter` or `qb-inventory`.
 
 The legacy layer calls the native modules directly, so legacy and native calls
