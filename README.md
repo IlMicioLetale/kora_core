@@ -19,7 +19,7 @@ The player and framework core of Kora. It owns the character lifecycle, PlayerDa
 - Live shared registries mirrored into every resource through `@kora_core/init.lua`.
 - ACE-backed permission levels, owner-tracked command registration, ring-buffer event log, server and client callbacks.
 
-New code uses flat exports such as `exports.kora_core:getPlayer(source)`. See [docs/](docs/index.md) for the full API, commands and configuration reference.
+New code uses flat exports such as `exports.kora_core:getPlayer(source)`. See [.workspace/docs/](.workspace/docs/index.md) for the full API, commands and configuration reference.
 
 ## Requirements
 
@@ -36,11 +36,11 @@ New code uses flat exports such as `exports.kora_core:getPlayer(source)`. See [d
 
 ## Configuration
 
-Settings live in `config.lua` (every option is documented in [docs/api/configuration.md](docs/api/configuration.md)). Debug output is off by default.
+Settings live in `config.lua` (every option is documented in [.workspace/docs/api/configuration.md](.workspace/docs/api/configuration.md)). Debug output is off by default.
 
 ## Compatibility
 
-`kora_core` `provide`s `qb-core` so scripts written for QBCore run unmodified: the `QBCore` core object, direct `qb-core` exports, legacy events and stock commands, plus an optional qbx facade. This is a compatibility layer only; Kora resources use the flat `kora_core` exports. See [docs/api/compatibility.md](docs/api/compatibility.md).
+`kora_core` `provide`s `qb-core` so scripts written for QBCore run unmodified: the `QBCore` core object, direct `qb-core` exports, legacy events and stock commands, plus an optional qbx facade. This is a compatibility layer only; Kora resources use the flat `kora_core` exports. See [.workspace/docs/api/compatibility.md](.workspace/docs/api/compatibility.md).
 
 ## Credits
 
