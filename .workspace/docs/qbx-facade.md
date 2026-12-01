@@ -19,7 +19,7 @@ No resource named `qbx_core` or `qbx_vehicles` exists and kora_core does not
 The export identities are published with kora_lib's export bridge. The facade
 stays off, with a console message, if a real `qbx_core` or `qbx_vehicles` resource
 exists. ox_inventory's `lib.checkDependency('qbx_core', ...)` checks are not
-handled here; they must be satisfied by the `ox_lib` shim in use.
+handled here; kora_lib's hosted `ox_lib` surface satisfies them.
 
 ## Exports
 
