@@ -21,7 +21,7 @@ dependency 'kora_sql'
 -- FiveM resolves an '@name/path' include against a real resource literally
 -- named `name`, via a loader that never consults provide/exports. That is what
 -- kora_lib's boot patcher rewrites such includes to its hosted copy in
--- @kora_lib/compat/qb-core/ (see kora_lib docs/legacy-compat.md).
+-- @kora_lib/compat/qb-core/ (see kora_lib .workspace/docs/legacy-compat.md).
 provide 'qb-core'
 
 -- shared_script (not shared_scripts) so it resolves BEFORE the table below.
@@ -152,6 +152,6 @@ client_scripts {
 }
 
 -- kora_qa: Gherkin test scenarios (converted legacy tests), see [kora]/kora_qa/README.md
-qa_feature 'tests/*.feature'
+qa_feature '.workspace/qa/*.feature'
 
-server_script 'kora_versioncheck.lua'
+server_script 'server/kora_versioncheck.lua'

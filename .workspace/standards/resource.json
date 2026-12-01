@@ -28,7 +28,7 @@
       "compat/server/qb-spawn.lua",
       "compat/server/qb-vehicles.lua",
       "compat/server/qbx.lua",
-      "kora_versioncheck.lua",
+      "server/kora_versioncheck.lua",
       "modules/commands/server.lua",
       "modules/consumables/server.lua",
       "modules/dependencySupervisor/server.lua",
@@ -160,7 +160,7 @@
       ".workspace/test/smoke/vehicle_spawn.lua",
       ".workspace/test/smoke/vehicle_spawn_admin.lua",
       ".workspace/test/smoke/weapons.lua",
-      "tests/qa.lua",
+      ".workspace/qa/qa.lua",
       ".workspace/tools/ox_items/generate.lua"
     ]
   },
@@ -181,7 +181,7 @@
     "txData/*",
     "storage/*",
     "stream/*",
-    "docs/*",
+    ".workspace/docs/*",
     "__pycache__/*",
     "modules/lookup/data/*"
   ],

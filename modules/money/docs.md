@@ -148,7 +148,7 @@ grants, a player moving their own money between their own accounts (ATM
 deposit/withdrawal), and anything already taxed upstream.
 
 The same parameter is on the legacy compat surface, past stock qb-core's 3-arg
-signature — an unported resource simply passes `nil` and is taxed:
+signature — an unported resource passes `nil` and is taxed:
 
 ```lua
 Player.Functions.AddMoney('bank', 1000, 'refund', true)

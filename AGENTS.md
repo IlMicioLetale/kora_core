@@ -66,9 +66,9 @@ under the mocks (see `.workspace/test/`); it lists every exported name.
   `Kora.shared.get`/`all`; never index or capture those compatibility maps.
 - Client helper functions (`GetClosestPed`, `Draw3DText`, `Progressbar`, ...) are
   thin forwards to `Kora.*`, not reimplementations.
-- `compat/server/qbx.lua` is an OPT-IN (`kora:qbxFacade`) `qbx_core`/`qbx_vehicles` export+event facade for stock ox_inventory; it registers nothing while off, and it never publishes a resource/`provide` named qbx_core. See `docs/qbx-facade.md`.
+- `compat/server/qbx.lua` is an OPT-IN (`kora:qbxFacade`) `qbx_core`/`qbx_vehicles` export+event facade for stock ox_inventory; it registers nothing while off, and it never publishes a resource/`provide` named qbx_core. See `.workspace/docs/qbx-facade.md`.
 - `compat/server/qb-commands.lua` registers qb-core's 20 default commands through `QBCore.Commands.Add`
-  (flag `Config.compat.defaultCommands`, docs/default-commands.md). Handlers validate every arg because
+  (flag `Config.compat.defaultCommands`, .workspace/docs/default-commands.md). Handlers validate every arg because
   `QBCore:CallCommand` passes client input, use `Core.money`/`Core.jobs`, and audit through `Core.logging`.
 - Physical-cash mirror (modules/money/server.lua): while kora_inventory owns the cash account the ledger is 0, and
   the real balance is overlaid onto the compat view (`Core.money._mirrorOverlay`) and onto outgoing replication
@@ -105,15 +105,17 @@ collision (see kora_lib AGENTS.md).
 
 ## Documentation
 
-User-facing documentation lives in `docs/` (Markdown, published via the Kora Docusaurus site, kora_docs_next). Read `docs/index.md` first for an overview of features, configuration, commands, exports, events and database usage.
+User-facing documentation lives in `.workspace/docs/` (Markdown, published via the Kora Docusaurus site, kora_docs_next). Read `.workspace/docs/index.md` first for an overview of features, configuration, commands, exports, events and database usage.
 
 Feature and behaviour changes must update the matching docs in the same change.
 
-Docs layout: `docs/index.md` (hub, features table, documentation map), `installation.md`, `how-to-use.md`, `commands.md` (all commands, key mappings, stock qb-core commands), `api/` (one page per module: player, money, jobs, metadata, characters, inventory, garage, jail, permissions, registry, persistence incl. database tables, replication, events/callbacks/state bags, configuration, compatibility, compat-helpers, system; `api/index.md` also holds the export quick reference) and topic pages (`items.md`, `default-commands.md`, `qbx-facade.md`, `vehicle-spawn.md`, `vehicles-compat.md`, `troubleshooting.md`). Each api page has the legacy-style reference first and a "code-derived" section after it; update the page that matches the module you change.
+Docs layout: `.workspace/docs/index.md` (hub, features table, documentation map), `installation.md`, `how-to-use.md`, `commands.md` (all commands, key mappings, stock qb-core commands), `api/` (one page per module: player, money, jobs, metadata, characters, inventory, garage, jail, permissions, registry, persistence incl. database tables, replication, events/callbacks/state bags, configuration, compatibility, compat-helpers, system; `api/index.md` also holds the export quick reference) and topic pages (`items.md`, `default-commands.md`, `qbx-facade.md`, `vehicle-spawn.md`, `vehicles-compat.md`, `troubleshooting.md`). Each api page has the legacy-style reference first and a "code-derived" section after it; update the page that matches the module you change.
 
-When you add, change, or remove a feature, config option, command, export, event, item, permission, or database table/column, update the matching page in `docs/` in the same change. Keep docs accurate to the code; do not document behaviour that does not exist.
+When you add, change, or remove a feature, config option, command, export, event, item, permission, or database table/column, update the matching page in `.workspace/docs/` in the same change. Keep docs accurate to the code; do not document behaviour that does not exist.
 
-Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`/`slug`), relative links only between docs pages, assets inside `docs/`, fenced code blocks with a language, and no raw `<`, `>`, `{`, `}` outside code (pages are parsed as MDX). The release version comes from `fxmanifest.lua`'s `version` field.
+Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`/`slug`), relative links only between docs pages, assets inside `.workspace/docs/`, fenced code blocks with a language, and no raw `<`, `>`, `{`, `}` outside code (pages are parsed as MDX). The release version comes from `fxmanifest.lua`'s `version` field.
+
+Docs live in `.workspace/docs/`, kora_qa scenarios in `.workspace/qa/` (`qa_feature '.workspace/qa/*.feature'`), internal notes (the legacy API reference `docs.md`) in `.workspace/notes/`. Release notes live in `.workspace/CHANGELOG.md` and `.workspace/patchnotes.md`; the version check is `server/kora_versioncheck.lua`.
 
 ## Shared contribution standards
 
